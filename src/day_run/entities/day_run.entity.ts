@@ -1,4 +1,5 @@
 import { FixedRun } from "src/fixed_run/entities/fixed_run.entity";
+import { SingleRun } from "src/single_run/entities/single_run.entity";
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn, Unique } from "typeorm";
 
 @Entity()
@@ -9,11 +10,16 @@ export class DayRun {
   @Column()
   day: string;
 
-@OneToMany(() => FixedRun, fixed => fixed.dayRun, {
-  cascade: true,
-})
-fixedRuns: FixedRun[];
-  
+  @OneToMany(() => FixedRun, fixed => fixed.dayRun, {
+    cascade: true,
+  })
+  fixedRuns: FixedRun[];
+
+  @OneToMany(() => SingleRun, single => single.dayRun, {
+    cascade: true,
+  })
+  singleRuns: SingleRun[];
+
   @Column("float")
   km_traveled: number;
 

@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn, Unique } from "typeorm";
+import { DayRun } from "src/day_run/entities/day_run.entity";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, Unique } from "typeorm";
 
 @Entity()
 export class SingleRun {
@@ -21,4 +22,7 @@ export class SingleRun {
 
     @Column("float")
     km_per_liter: number;
+
+    @ManyToOne(() => DayRun, dayRun => dayRun.singleRuns)
+    dayRun: DayRun;
 }

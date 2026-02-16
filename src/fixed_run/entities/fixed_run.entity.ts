@@ -1,5 +1,6 @@
 import { DayRun } from "src/day_run/entities/day_run.entity";
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, Unique } from "typeorm";
+
 @Entity()
 export class FixedRun {
     @PrimaryGeneratedColumn()
